@@ -1,3 +1,4 @@
+import { parseRoomId } from "../helpers/parseRoomId.ts";
 import { Message } from "../models/message.ts";
 import { Connection } from "../ws/connection.ts";
 import { addShips } from "./addShips.ts";
@@ -24,32 +25,18 @@ export const handleMessage = (connection: Connection, raw: string): void => {
       break;
 
     case "add_user_to_room":
-      {
-        let roomId: string | undefined;
-        try {
-          const parsed = JSON.parse(message.data);
-          if (
-            parsed &&
-            typeof parsed === "object" &&
-            "indexRoom" in parsed &&
-            typeof parsed.indexRoom === "string"
-          ) {
-            roomId = parsed.indexRoom;
-          } else {
-            throw new Error("Invalid add_user_to_room data");
-          }
-        } catch (err) {
-          connection.send({
-            type: "error",
-            id: 0,
-            data: JSON.stringify({ message: "Invalid room data" }),
-          });
-        }
+      const roomId = parseRoomId(message.data);
 
-        if (roomId) {
-          addUserToRoom(connection, roomId);
-        }
+      if (!roomId) {
+        connection.send({
+          type: "error",
+          id: 0,
+          data: JSON.stringify({ message: "Invalid room data" }),
+        });
+        return;
       }
+
+      addUserToRoom(connection, roomId);
       break;
 
     case "add_ships":
