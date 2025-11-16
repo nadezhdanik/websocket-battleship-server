@@ -1,5 +1,5 @@
 export interface Message {
   type: string;
-  data: unknown;
+  data: string;
   id: number;
 }

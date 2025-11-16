@@ -1,4 +1,4 @@
-import { Message } from "../models/message.ts";
+import { Message } from "../../models/message.ts";
 
 export const isMessage = (obj: unknown): obj is Message => {
   if (typeof obj !== "object" || obj === null) {
@@ -7,7 +7,7 @@ export const isMessage = (obj: unknown): obj is Message => {
 
   if (!hasKey(obj, "type") || typeof obj["type"] !== "string") return false;
   if (!hasKey(obj, "id") || typeof obj["id"] !== "number") return false;
-  if (!hasKey(obj, "data")) return false;
+  if (!hasKey(obj, "data") || typeof obj["data"] !== "string") return false;
 
   return true;
 };

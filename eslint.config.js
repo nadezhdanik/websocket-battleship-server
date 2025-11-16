@@ -29,6 +29,35 @@ export default [
           parameter: true,
         },
       ],
+      "@typescript-eslint/explicit-member-accessibility": [
+        "error",
+        {
+          accessibility: "explicit",
+          overrides: {
+            constructors: "no-public",
+          },
+        },
+      ],
+      "@typescript-eslint/member-ordering": [
+        "error",
+        {
+          default: [
+            "private-static-field",
+            "protected-static-field",
+            "public-static-field",
+
+            "private-instance-field",
+            "protected-instance-field",
+            "public-instance-field",
+
+            "constructor",
+
+            "public-instance-method",
+            "protected-instance-method",
+            "private-instance-method",
+          ],
+        },
+      ],
     },
   },
 ];
