@@ -59,6 +59,10 @@ class UserStore {
 
     console.log("Broadcasted winners update to all connections");
   }
+
+  public getUserById(userId: string): User | undefined {
+    return this.users.get(userId);
+  }
 }
 
 export const userStore = new UserStore();

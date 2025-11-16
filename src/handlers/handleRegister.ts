@@ -5,7 +5,7 @@ import { isMessage } from "../ws/guards/isMessage.ts";
 import { userStore } from "../store/userStore.ts";
 import { RegistrationRequest } from "../models/registrationRequest.ts";
 
-export const handleRegistration = (
+export const handleRegister = (
   connection: Connection,
   message: Message
 ): void => {
