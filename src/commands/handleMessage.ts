@@ -5,6 +5,7 @@ import { addShips } from "./addShips.ts";
 import { addUserToRoom } from "./addUserToRoom.ts";
 import { createRoom } from "./createRoom.ts";
 import { register } from "./register.ts";
+import { attack } from "./attack.ts";
 
 export const handleMessage = (connection: Connection, raw: string): void => {
   let message: Message;
@@ -42,6 +43,11 @@ export const handleMessage = (connection: Connection, raw: string): void => {
     case "add_ships":
       const payload = JSON.parse(message.data);
       addShips(payload);
+      break;
+
+    case "attack":
+      const attackPayload = JSON.parse(message.data);
+      attack(connection, attackPayload);
       break;
 
     default:

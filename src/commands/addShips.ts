@@ -11,7 +11,10 @@ export const addShips = (payload: AddShipsRequest): void => {
   const player = game.players.find((p) => p.id === indexPlayer);
   if (!player) throw new Error("Player not in game");
 
-  player.ships = ships;
+  player.ships = ships.map((ship) => ({
+    ...ship,
+    hits: 0,
+  }));
 
   if (!player.board.length) {
     player.board = Array.from({ length: 10 }, () => Array(10).fill(null));
