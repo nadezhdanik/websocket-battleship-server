@@ -1,6 +1,6 @@
 import { Message } from "../models/message.ts";
 import { Connection } from "../ws/connection.ts";
-import { handleAddShips } from "./handleAddShips.ts";
+import { addShips } from "./addShips.ts";
 import { addUserToRoom } from "./addUserToRoom.ts";
 import { createRoom } from "./createRoom.ts";
 import { register } from "./register.ts";
@@ -52,9 +52,10 @@ export const handleMessage = (connection: Connection, raw: string): void => {
       }
       break;
 
-    // case "add_ships":
-    //   handleAddShips(message);
-    //   break;
+    case "add_ships":
+      const payload = JSON.parse(message.data);
+      addShips(payload);
+      break;
 
     default:
       console.log(`Unknown command type: ${message.type}`);

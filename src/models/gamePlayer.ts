@@ -6,5 +6,5 @@ export interface GamePlayer {
   name: string;
   connection: Connection;
   ships: Ship[];
-  board: ("empty" | "hit" | "miss")[][];
+  board: (null | "hit" | "miss")[][];
 }
