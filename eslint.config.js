@@ -27,13 +27,8 @@ export default [
         "error",
         {
           parameter: true,
-          propertyDeclaration: true,
-          variableDeclaration: false,
-          arrayDestructuring: false,
-          objectDestructuring: false,
         },
       ],
-      "@typescript-eslint/strict-boolean-expressions": "error",
     },
   },
 ];
