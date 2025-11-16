@@ -2,7 +2,7 @@ import { WebSocketServer } from "ws";
 import { httpServer } from "./src/http_server/index.ts";
 import * as dotenv from "dotenv";
 import { Connection } from "./src/ws/connection.ts";
-import { handleMessage } from "./src/handlers/index.ts";
+import { handleMessage } from "./src/commands/handleMessage.ts";
 
 dotenv.config();
 

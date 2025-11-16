@@ -2,9 +2,8 @@ import { RoomUser } from "../models/roomUser.ts";
 import { roomStore } from "../store/roomStore.ts";
 import { userStore } from "../store/userStore.ts";
 import { Connection } from "../ws/connection.ts";
-import { broadcastRoomUpdate } from "./broadcastRoomUpdate.ts";
 
-export const handleCreateRoom = (connection: Connection): void => {
+export const createRoom = (connection: Connection): void => {
   if (!connection.userId) return;
 
   const user = userStore.getUserById(connection.userId);
@@ -19,5 +18,5 @@ export const handleCreateRoom = (connection: Connection): void => {
   const room = roomStore.createRoom(roomUser);
   console.log(`Room ${room.roomId} created by ${user.name}`);
 
-  broadcastRoomUpdate();
+  roomStore.broadcastRoomUpdate();
 };

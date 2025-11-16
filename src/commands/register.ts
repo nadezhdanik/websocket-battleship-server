@@ -5,10 +5,7 @@ import { isMessage } from "../ws/guards/isMessage.ts";
 import { userStore } from "../store/userStore.ts";
 import { RegistrationRequest } from "../models/registrationRequest.ts";
 
-export const handleRegister = (
-  connection: Connection,
-  message: Message
-): void => {
+export const register = (connection: Connection, message: Message): void => {
   let parsedData: RegistrationRequest;
 
   if (!isMessage(message)) {

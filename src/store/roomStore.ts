@@ -1,3 +1,4 @@
+import { Message } from "../models/message.ts";
 import { Room } from "../models/room.ts";
 import { RoomUser } from "../models/roomUser.ts";
 
@@ -29,6 +30,28 @@ export class RoomStore {
 
   public getRoomById(roomId: string): Room | undefined {
     return this.rooms.get(roomId);
+  }
+
+  public broadcastRoomUpdate(): void {
+    const rooms = roomStore.getRoomList().map((room) => ({
+      roomId: room.roomId,
+      roomUsers: room.users.map((u) => ({
+        name: u.name,
+        index: u.index,
+      })),
+    }));
+
+    const message: Message = {
+      type: "update_room",
+      id: 0,
+      data: JSON.stringify(rooms),
+    };
+
+    roomStore.getRoomList().forEach((room) => {
+      room.users.forEach((user) => user.connection.send(message));
+    });
+
+    console.log("Broadcast room update");
   }
 }
 
